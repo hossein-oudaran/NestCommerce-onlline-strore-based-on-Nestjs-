@@ -1,6 +1,9 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
+import { TypeOrmModule } from "@nestjs/typeorm";
 import { join } from "path";
+import { TypeormConfig } from "./config/typeorm.config";
+import { ProductModule } from "./modules/product/product.module";
 
 @Module({
   imports: [
@@ -8,6 +11,8 @@ import { join } from "path";
       envFilePath: join(process.cwd(), ".env"),
       isGlobal: true,
     }),
+    TypeOrmModule.forRoot(TypeormConfig()),
+    ProductModule,
   ],
   controllers: [],
   providers: [],
