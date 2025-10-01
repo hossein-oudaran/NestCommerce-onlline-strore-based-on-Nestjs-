@@ -4,6 +4,8 @@ import { ProductDetailEntity } from "./entities/product-detail.entity";
 import { ProductSizeEntity } from "./entities/product-size.entity";
 import { ProductColorEntity } from "./entities/product-color.entity";
 import { ProductEntity } from "./entities/product.entity";
+import { ProductController } from "./controllers/product.controller";
+import { ProductService } from "./product.service";
 
 @Module({
   imports: [
@@ -14,8 +16,8 @@ import { ProductEntity } from "./entities/product.entity";
       ProductSizeEntity,
     ]),
   ],
-  controllers: [],
-  providers: [],
+  controllers: [ProductController],
+  providers: [ProductService],
   exports: [],
 })
 export class ProductModule {}
