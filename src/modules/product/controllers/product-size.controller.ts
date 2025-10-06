@@ -1,6 +1,6 @@
 import { Body, Controller, Post } from "@nestjs/common";
 import { ApiConsumes, ApiTags } from "@nestjs/swagger";
-import { ProductService } from "../product.service";
+import { ProductService } from "../services/product.service";
 import { SwaggerConsumes } from "src/common/enum/swagger-consume.enum";
 import { CreateProductDto } from "../dto/product.dto";
 

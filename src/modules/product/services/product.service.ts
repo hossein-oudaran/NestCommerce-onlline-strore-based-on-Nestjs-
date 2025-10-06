@@ -3,10 +3,10 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
-import { CreateProductDto, UpdateProductDto } from "./dto/product.dto";
+import { CreateProductDto, UpdateProductDto } from "../dto/product.dto";
 import { DeepPartial, Repository } from "typeorm";
-import { ProductEntity } from "./entities/product.entity";
-import { ProductType } from "./enum/type.enum";
+import { ProductEntity } from "../entities/product.entity";
+import { ProductType } from "../enum/type.enum";
 import { InjectRepository } from "@nestjs/typeorm";
 import {
   BadRequestMessage,
@@ -61,7 +61,13 @@ export class ProductService {
   async find() {
     const products = await this.productRepository.find({
       where: {},
-      relations: { colors: true, sizes: true },
+      relations: { colors: true, sizes: true, details: true },
+      select: {
+        details: {
+          key: true,
+          value: true,
+        },
+      },
     });
     return products;
   }

@@ -1,15 +1,47 @@
-import { Body, Controller, Post } from "@nestjs/common";
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseIntPipe,
+  Post,
+  Put,
+} from "@nestjs/common";
 import { ApiConsumes, ApiTags } from "@nestjs/swagger";
-import { ProductService } from "../product.service";
 import { SwaggerConsumes } from "src/common/enum/swagger-consume.enum";
-import { CreateProductDto } from "../dto/product.dto";
+import { ProductDetailService } from "../services/product-detail.service";
+import { AddDetailDto, UpdateDetailDto } from "../dto/detail.dto";
 
 @Controller("product-detail")
 @ApiTags("Product-detail")
 export class ProductDetailController {
-  constructor(private readonly productService: ProductService) {}
+  constructor(private readonly productDetailService: ProductDetailService) {}
 
   @Post("")
   @ApiConsumes(SwaggerConsumes.UrlEncoded, SwaggerConsumes.Json)
-  async create(@Body() createProductDto: CreateProductDto) {}
+  async create(@Body() detailDto: AddDetailDto) {
+    return await this.productDetailService.create(detailDto);
+  }
+
+  @Put("/:id")
+  @ApiConsumes(SwaggerConsumes.UrlEncoded, SwaggerConsumes.Json)
+  async update(
+    @Param("id", ParseIntPipe) id: number,
+    @Body() detailDto: UpdateDetailDto
+  ) {
+    return await this.productDetailService.update(id, detailDto);
+  }
+
+  @Get("/product/:productId")
+  @ApiConsumes(SwaggerConsumes.UrlEncoded, SwaggerConsumes.Json)
+  async find(@Param("productId", ParseIntPipe) productId: number) {
+    return await this.productDetailService.find(productId);
+  }
+
+  @Delete("/:id")
+  @ApiConsumes(SwaggerConsumes.UrlEncoded, SwaggerConsumes.Json)
+  async delete(@Param("id", ParseIntPipe) id: number) {
+    return await this.productDetailService.delete(id);
+  }
 }
