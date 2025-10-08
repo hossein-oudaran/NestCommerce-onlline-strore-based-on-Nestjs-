@@ -10,6 +10,8 @@ import { ProductDetailService } from "./services/product-detail.service";
 import { ProductDetailController } from "./controllers/product-detail.controller";
 import { ProductSizeService } from "./services/product-size.service";
 import { ProductSizeController } from "./controllers/product-size.controller";
+import { ProductColorController } from "./controllers/product-color.controller";
+import { ProductColorService } from "./services/product-color.service";
 
 @Module({
   imports: [
@@ -24,12 +26,14 @@ import { ProductSizeController } from "./controllers/product-size.controller";
     ProductController,
     ProductDetailController,
     ProductSizeController,
+    ProductColorController,
   ],
   providers: [
     ProductService,
     ProductDetailService,
     ProductSizeService,
     ProductSizeService,
+    ProductColorService,
   ],
   exports: [],
 })
