@@ -1,6 +1,6 @@
 import { BaseEntity } from "src/common/abstracts/base.entity";
 import { EntityNames } from "src/common/enum/entity-name.enum";
-import { Column, Entity, ManyToOne} from "typeorm";
+import { Column, Entity, ManyToOne } from "typeorm";
 import { ProductEntity } from "./product.entity";
 
 @Entity(EntityNames.ProductSize)

@@ -1,15 +1,45 @@
-import { Body, Controller, Post } from "@nestjs/common";
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseIntPipe,
+  Post,
+  Put,
+} from "@nestjs/common";
 import { ApiConsumes, ApiTags } from "@nestjs/swagger";
-import { ProductService } from "../services/product.service";
 import { SwaggerConsumes } from "src/common/enum/swagger-consume.enum";
-import { CreateProductDto } from "../dto/product.dto";
+import { AddSizeDto, UpdateSizeDto } from "../dto/size.dto";
+import { ProductSizeService } from "../services/product-size.service";
 
 @Controller("product-size")
 @ApiTags("Product-size")
 export class ProductSizeController {
-  constructor(private readonly productService: ProductService) {}
+  constructor(private readonly productSizeService: ProductSizeService) {}
 
   @Post("")
   @ApiConsumes(SwaggerConsumes.UrlEncoded, SwaggerConsumes.Json)
-  async create(@Body() createProductDto: CreateProductDto) {}
+  async create(@Body() sizeDto: AddSizeDto) {
+    return await this.productSizeService.create(sizeDto);
+  }
+
+  @Put("/:id")
+  @ApiConsumes(SwaggerConsumes.UrlEncoded, SwaggerConsumes.Json)
+  async update(
+    @Param("id", ParseIntPipe) id: number,
+    @Body() updateSizeDto: UpdateSizeDto
+  ) {
+    return await this.productSizeService.update(id, updateSizeDto);
+  }
+
+  @Get("/:productId")
+  async find(@Param("productId", ParseIntPipe) productId: number) {
+    return await this.productSizeService.find(productId);
+  }
+
+  @Delete("/:id")
+  async delete(@Param("id", ParseIntPipe) id: number) {
+    return await this.productSizeService.delete(id);
+  }
 }
