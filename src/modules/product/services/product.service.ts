@@ -13,7 +13,7 @@ import {
   NotFoundMessage,
   PublicMessage,
 } from "src/common/enum/messages.enum";
-import { toBoolean } from "src/common/functions.utils";
+import { toBoolean } from "src/common/utils/functions.utils";
 
 @Injectable()
 export class ProductService {

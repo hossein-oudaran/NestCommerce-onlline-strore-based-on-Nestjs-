@@ -12,7 +12,7 @@ import {
   PublicMessage,
 } from "src/common/enum/messages.enum";
 import { ProductColorEntity } from "../entities/product-color.entity";
-import { toBoolean } from "src/common/functions.utils";
+import { toBoolean } from "src/common/utils/functions.utils";
 import { ProductType } from "../enum/type.enum";
 import { InjectRepository } from "@nestjs/typeorm";
 
@@ -42,7 +42,7 @@ export class ProductColorService {
         id: productId,
       });
       if (!product) throw new NotFoundException(NotFoundMessage.Product);
-      if (product.type !== ProductType.Sizing)
+      if (product.type !== ProductType.Coloring)
         throw new BadRequestException(BadRequestMessage.InvalidType);
       await queryRunner.manager.insert(ProductColorEntity, {
         color_code,

@@ -12,7 +12,7 @@ import {
   PublicMessage,
 } from "src/common/enum/messages.enum";
 import { ProductSizeEntity } from "../entities/product-size.entity";
-import { toBoolean } from "src/common/functions.utils";
+import { toBoolean } from "src/common/utils/functions.utils";
 import { ProductType } from "../enum/type.enum";
 import { InjectRepository } from "@nestjs/typeorm";
 
@@ -21,9 +21,7 @@ export class ProductSizeService {
   constructor(
     private datasource: DataSource,
     @InjectRepository(ProductSizeEntity)
-    private ProductSizeRepository: Repository<ProductSizeEntity>,
-    @InjectRepository(ProductEntity)
-    private ProductRepository: Repository<ProductEntity>
+    private ProductSizeRepository: Repository<ProductSizeEntity>
   ) {}
 
   async create(sizeDto: AddSizeDto) {

@@ -4,6 +4,7 @@ import { TypeOrmModule } from "@nestjs/typeorm";
 import { join } from "path";
 import { TypeormConfig } from "./config/typeorm.config";
 import { ProductModule } from "./modules/product/product.module";
+import { DiscountModule } from "./modules/discount/discount.module";
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { ProductModule } from "./modules/product/product.module";
     }),
     TypeOrmModule.forRoot(TypeormConfig()),
     ProductModule,
+    DiscountModule,
   ],
   controllers: [],
   providers: [],

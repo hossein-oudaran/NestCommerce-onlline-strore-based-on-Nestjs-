@@ -35,6 +35,13 @@ import { ProductColorService } from "./services/product-color.service";
     ProductSizeService,
     ProductColorService,
   ],
-  exports: [],
+  exports: [
+    ProductService,
+    ProductDetailService,
+    ProductSizeService,
+    ProductSizeService,
+    ProductColorService,
+    TypeOrmModule,
+  ],
 })
 export class ProductModule {}
