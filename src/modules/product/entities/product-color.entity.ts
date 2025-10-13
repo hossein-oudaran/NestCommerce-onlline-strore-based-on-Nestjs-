@@ -1,8 +1,8 @@
 import { BaseEntity } from "src/common/abstracts/base.entity";
 import { EntityNames } from "src/common/enum/entity-name.enum";
-import { Column, Entity, ManyToOne } from "typeorm";
+import { Column, Entity, ManyToOne, OneToMany } from "typeorm";
 import { ProductEntity } from "./product.entity";
-
+import { BasketEntity } from "src/modules/basket/entity/basket.entity";
 
 @Entity(EntityNames.ProductColor)
 export class ProductColorEntity extends BaseEntity {
@@ -31,4 +31,7 @@ export class ProductColorEntity extends BaseEntity {
     onDelete: "CASCADE",
   })
   product: ProductEntity;
+
+  @OneToMany(() => BasketEntity, (basket) => basket.color)
+  baskets: BasketEntity[];
 }

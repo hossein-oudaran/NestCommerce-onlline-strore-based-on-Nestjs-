@@ -5,6 +5,7 @@ import { join } from "path";
 import { TypeormConfig } from "./config/typeorm.config";
 import { ProductModule } from "./modules/product/product.module";
 import { DiscountModule } from "./modules/discount/discount.module";
+import { BasketModule } from "./modules/basket/basket.module";
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { DiscountModule } from "./modules/discount/discount.module";
     TypeOrmModule.forRoot(TypeormConfig()),
     ProductModule,
     DiscountModule,
+    BasketModule,
   ],
   controllers: [],
   providers: [],

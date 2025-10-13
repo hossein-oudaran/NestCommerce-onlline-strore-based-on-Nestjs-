@@ -5,6 +5,7 @@ import { ProductDetailEntity } from "./product-detail.entity";
 import { ProductSizeEntity } from "./product-size.entity";
 import { ProductType } from "../enum/type.enum";
 import { ProductColorEntity } from "./product-color.entity";
+import { BasketEntity } from "src/modules/basket/entity/basket.entity";
 
 @Entity(EntityNames.Product)
 export class ProductEntity extends BaseEntity {
@@ -45,5 +46,8 @@ export class ProductEntity extends BaseEntity {
   sizes: ProductSizeEntity[];
 
   @OneToMany(() => ProductColorEntity, (color) => color.product)
-  colors: ProductColorEntity;
+  colors: ProductColorEntity[];
+
+  @OneToMany(() => BasketEntity, (baskets) => baskets.product)
+  baskets: BasketEntity[];
 }

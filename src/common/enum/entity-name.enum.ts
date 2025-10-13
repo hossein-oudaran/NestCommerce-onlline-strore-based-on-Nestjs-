@@ -3,5 +3,6 @@ export enum EntityNames {
   ProductDetail = "product_detail",
   ProductSize = "product_size",
   ProductColor = "product_color",
-  DIscount = "discount",
+  Discount = "discount",
+  Basket = "basket",
 }
