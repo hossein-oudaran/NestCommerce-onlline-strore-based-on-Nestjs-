@@ -62,6 +62,7 @@ export class DiscountService {
     };
   }
 
+
   async findDiscountByCode(code: string) {
     const discount = await this.discountRepository.findOneBy({ code });
     return discount;
@@ -129,5 +130,9 @@ export class DiscountService {
     return {
       message: PublicMessage.DeleteDiscount,
     };
+  }
+
+  async updateUsage(discountId: number, usage: number) {
+    await this.discountRepository.update(discountId, { usage });
   }
 }

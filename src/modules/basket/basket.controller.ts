@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Delete,
+  Get,
   Param,
   ParseIntPipe,
   Post,
@@ -10,6 +11,7 @@ import { ApiConsumes, ApiTags } from "@nestjs/swagger";
 import { BasketService } from "./basket.service";
 import { SwaggerConsumes } from "src/common/enum/swagger-consume.enum";
 import { BasketDto } from "./dto/product.dto";
+import { AddDiscountToBasketDto } from "./dto/discount.dto";
 
 @Controller("Basket")
 @ApiTags("Basket")
@@ -22,6 +24,11 @@ export class BasketController {
     return await this.basketService.addToBasket(basketDto);
   }
 
+  @Get()
+  async getBasket() {
+    return await this.basketService.getBasket();
+  }
+
   @Delete("/remove")
   @ApiConsumes(SwaggerConsumes.UrlEncoded, SwaggerConsumes.Json)
   async removeFromBasket(@Body() basketDto: BasketDto) {
@@ -31,5 +38,17 @@ export class BasketController {
   @Delete("/remove/:id")
   async removeFromBasketById(@Param("id", ParseIntPipe) id: number) {
     return await this.basketService.removeFromBasketById(id);
+  }
+
+  @Post("/add-discount")
+  @ApiConsumes(SwaggerConsumes.UrlEncoded, SwaggerConsumes.Json)
+  async addCodeToBasket(@Body() discountDto: AddDiscountToBasketDto) {
+    return await this.basketService.addCodeToBasket(discountDto);
+  }
+
+  @Delete("/remove-discount")
+  @ApiConsumes(SwaggerConsumes.UrlEncoded, SwaggerConsumes.Json)
+  async removeDiscountFromBasket(@Body() discountDto: AddDiscountToBasketDto) {
+    return await this.basketService.removeDiscountFromBasket(discountDto);
   }
 }

@@ -16,6 +16,8 @@ export enum PublicMessage {
   DeleteProductColor = "Deleted color of product successfully",
   DeleteDiscount = "Deleted discount successfully",
   DeleteProductFromBasket = "Deleted product from basket successfully",
+  DiscountApplied = "Discount applied successfully",
+
 }
 
 export enum BadRequestMessage {
@@ -26,6 +28,12 @@ export enum BadRequestMessage {
   OutOfStockProduct = "Product is out of stock.",
   InvalidColorSelection = "Color selection is required for this product type.",
   InvalidSizeSelection = "Size selection is required for this product type.",
+  DiscountProductNotInBasket = "The product associated with this discount is not found in the basket.",
+  DiscountLimitExceeded = "Discount usage limit has been reached.",
+  DiscountExpired = "This discount code has expired.",
+  DiscountAlreadyApplied = "This discount has already been applied to the selected product.",
+  InvalidDiscountProductConfig = "Invalid product discount configuration.",
+  BasketIsEmpty = "Basket is empty",
 }
 
 export enum NotFoundMessage {

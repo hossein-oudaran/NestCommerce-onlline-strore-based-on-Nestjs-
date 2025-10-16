@@ -10,6 +10,6 @@ import { ProductModule } from "../product/product.module";
   imports: [ProductModule,TypeOrmModule.forFeature([DiscountEntity])],
   controllers: [DiscountController],
   providers: [DiscountService, ProductService],
-  exports: [],
+  exports: [DiscountService,TypeOrmModule],
 })
 export class DiscountModule {}
