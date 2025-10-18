@@ -3,6 +3,7 @@ import { EntityNames } from "src/common/enum/entity-name.enum";
 import { Column, Entity, ManyToOne, OneToMany } from "typeorm";
 import { ProductEntity } from "./product.entity";
 import { BasketEntity } from "src/modules/basket/entity/basket.entity";
+import { OrderItemsEntity } from "src/modules/order/entity/order-items.entity";
 
 @Entity(EntityNames.ProductColor)
 export class ProductColorEntity extends BaseEntity {
@@ -34,4 +35,7 @@ export class ProductColorEntity extends BaseEntity {
 
   @OneToMany(() => BasketEntity, (basket) => basket.color)
   baskets: BasketEntity[];
+
+  @OneToMany(() => OrderItemsEntity, (order) => order.color)
+  orders: OrderItemsEntity[];
 }

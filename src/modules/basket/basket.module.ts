@@ -7,9 +7,13 @@ import { BasketService } from "./basket.service";
 import { DiscountModule } from "../discount/discount.module";
 
 @Module({
-  imports: [ProductModule,DiscountModule,TypeOrmModule.forFeature([BasketEntity])],
+  imports: [
+    ProductModule,
+    DiscountModule,
+    TypeOrmModule.forFeature([BasketEntity]),
+  ],
   controllers: [BasketController],
   providers: [BasketService],
-  exports: [],
+  exports: [BasketService],
 })
 export class BasketModule {}

@@ -17,7 +17,6 @@ export enum PublicMessage {
   DeleteDiscount = "Deleted discount successfully",
   DeleteProductFromBasket = "Deleted product from basket successfully",
   DiscountApplied = "Discount applied successfully",
-
 }
 
 export enum BadRequestMessage {
@@ -49,4 +48,9 @@ export enum NotFoundMessage {
 
 export enum ConflictMessage {
   DiscountCode = "Discount code already exists",
+}
+
+export enum ZarinpalMessage {
+  Error = "ZarinpalError",
+  ConnectionFailed = "Connection Failed On Zarinpal",
 }
