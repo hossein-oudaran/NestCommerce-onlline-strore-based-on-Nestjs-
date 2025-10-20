@@ -9,6 +9,10 @@ namespace NodeJS {
     DB_USERNAME: string;
     DB_PASSWORD: string;
 
+    //*JWT
+    ACCESS_TOKEN_SECRET: string;
+    REFRESH_TOKEN_SECRET: string;
+
     //* ZARINPAL
 
     ZARINPAL_REQUEST_URL: string;

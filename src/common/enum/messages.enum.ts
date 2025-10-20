@@ -44,6 +44,7 @@ export enum NotFoundMessage {
   ProductColor = "Not found product color",
   Discount = "Not found discount",
   Basket = "Not found basket",
+  User = "Not found user",
 }
 
 export enum ConflictMessage {
@@ -53,4 +54,25 @@ export enum ConflictMessage {
 export enum ZarinpalMessage {
   Error = "ZarinpalError",
   ConnectionFailed = "Connection Failed On Zarinpal",
+}
+
+export enum AuthMessages {
+  NotFoundAccount = "Not Found Account",
+  CodeExpired = "The Code Has Expired",
+  LoginSuccessfully = "You Logged-in Successfully",
+  PleaseLogin = "Please Log In To Your Account",
+  IncorrectPassword = "Your Password Is Incorrect",
+  IncorrectEmail = "Your Email Is Incorrect",
+  IncorrectMobileFormat = "Your Phone Number Format Is Incorrect",
+  AlreadyExistEmail = "Email Is Already Exist",
+  AlreadyExistMobile = "Mobile Is Already Exist",
+  AlreadyLoggedOut = "You already logged out",
+  DoesNotMatchPassword = "Password Does Not match",
+  SignupSuccessfully = "User Signup Successfully",
+  EmailOrPasswordIsIncorrect = "Email Or Password Is Incorrect",
+  LoggedInSuccessfully = "You Logged-In Successfully",
+  OTPSent = "Otp sent successfully",
+  IncorrectOtp = "Otp code is incorrect",
+  LogoutSuccessfully = "Logged out successfully",
+  PasswordChangedSuccessfully = "Password changed successfully",
 }

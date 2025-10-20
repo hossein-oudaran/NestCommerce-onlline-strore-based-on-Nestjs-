@@ -8,4 +8,6 @@ export enum EntityNames {
   Order = "order",
   OrderItems = "order_items",
   Payment = "payment",
+  User = "user",
+  Otp = "otp",
 }

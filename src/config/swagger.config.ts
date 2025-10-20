@@ -7,7 +7,7 @@ export function SwaggerConfigInit(app: INestApplication) {
     .setTitle("Online shop")
     .setDescription("Backend od Online shop")
     .setVersion("v0.0.1")
-    .addBearerAuth()
+    .addBearerAuth(SwaggerAuthConfig(), 'Authorization')
     .build();
 
   const swaggerDocument = SwaggerModule.createDocument(app, document);

@@ -5,9 +5,11 @@ import { BasketEntity } from "./entity/basket.entity";
 import { BasketController } from "./basket.controller";
 import { BasketService } from "./basket.service";
 import { DiscountModule } from "../discount/discount.module";
+import { AuthModule } from "../auth/auth.module";
 
 @Module({
   imports: [
+    AuthModule,
     ProductModule,
     DiscountModule,
     TypeOrmModule.forFeature([BasketEntity]),

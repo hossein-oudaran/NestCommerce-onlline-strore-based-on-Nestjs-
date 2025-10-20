@@ -7,6 +7,7 @@ import { ProductModule } from "./modules/product/product.module";
 import { DiscountModule } from "./modules/discount/discount.module";
 import { BasketModule } from "./modules/basket/basket.module";
 import { PaymentModule } from "./modules/payment/payment.module";
+import { AuthModule } from "./modules/auth/auth.module";
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { PaymentModule } from "./modules/payment/payment.module";
       isGlobal: true,
     }),
     TypeOrmModule.forRoot(TypeormConfig()),
+    AuthModule,
     ProductModule,
     DiscountModule,
     BasketModule,

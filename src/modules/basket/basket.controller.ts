@@ -6,15 +6,18 @@ import {
   Param,
   ParseIntPipe,
   Post,
+  UseGuards,
 } from "@nestjs/common";
 import { ApiConsumes, ApiTags } from "@nestjs/swagger";
 import { BasketService } from "./basket.service";
 import { SwaggerConsumes } from "src/common/enum/swagger-consume.enum";
 import { BasketDto } from "./dto/product.dto";
 import { AddDiscountToBasketDto } from "./dto/discount.dto";
+import { UserAuth } from "src/common/decorators/auth.decorator";
 
 @Controller("Basket")
 @ApiTags("Basket")
+@UserAuth()
 export class BasketController {
   constructor(private readonly basketService: BasketService) {}
 
