@@ -5,11 +5,13 @@ import {
   CreateDateColumn,
   Entity,
   JoinColumn,
+  OneToMany,
   OneToOne,
   UpdateDateColumn,
 } from "typeorm";
 import { OtpEntity } from "./otp.entity";
 import { ProfileEntity } from "./profile.entity";
+import { BasketEntity } from "src/modules/basket/entity/basket.entity";
 
 @Entity(EntityNames.User)
 export class UserEntity extends BaseEntity {
@@ -39,4 +41,7 @@ export class UserEntity extends BaseEntity {
   @OneToOne(() => ProfileEntity, (profile) => profile.user)
   @JoinColumn()
   profile: ProfileEntity;
+
+  @OneToMany(() => BasketEntity, (basket) => basket.user)
+  basket: BasketEntity;
 }

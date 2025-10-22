@@ -1,11 +1,15 @@
 import {
   BadRequestException,
+  Inject,
   Injectable,
   NotFoundException,
+  Scope,
+  UnauthorizedException,
 } from "@nestjs/common";
 import { BasketDto } from "./dto/product.dto";
 import { ProductService } from "../product/services/product.service";
 import {
+  AuthMessages,
   BadRequestMessage,
   NotFoundMessage,
   PublicMessage,
@@ -25,8 +29,10 @@ import { DiscountType } from "../discount/enum/type.enum";
 import { BasketProduct } from "./types/basket.type";
 import { ProductEntity } from "../product/entities/product.entity";
 import { DiscountEntity } from "../discount/entity/discount.entity";
+import { REQUEST } from "@nestjs/core";
+import { Request } from "express";
 
-@Injectable()
+@Injectable({ scope: Scope.REQUEST })
 export class BasketService {
   constructor(
     private productService: ProductService,
@@ -34,14 +40,17 @@ export class BasketService {
     private productSizeService: ProductSizeService,
     @InjectRepository(BasketEntity)
     private basketRepository: Repository<BasketEntity>,
-    private discountService: DiscountService
+    private discountService: DiscountService,
+    @Inject(REQUEST) private request: Request
   ) {}
 
   async addToBasket(basketDto: BasketDto) {
+    const { id: userId } = this.request?.user;
+    if (!userId) throw new UnauthorizedException(AuthMessages.PleaseLogin);
     const { colorId, productId, sizeId } = basketDto;
     let color: ProductColorEntity | undefined;
     let size: ProductSizeEntity | undefined;
-    let where: FindOptionsWhere<BasketEntity> = {};
+    let where: FindOptionsWhere<BasketEntity> = { userId };
     const product = await this.productService.findOneLean(productId);
     if (product.count === 0) {
       throw new BadRequestException(BadRequestMessage.OutOfStockProduct);
@@ -72,6 +81,7 @@ export class BasketService {
       basketItem.count += 1;
     } else {
       basketItem = this.basketRepository.create({
+        userId,
         productId,
         sizeId: size?.id,
         colorId: color?.id,
@@ -86,8 +96,9 @@ export class BasketService {
   }
 
   async getBasket() {
+    const { id: userId } = this.request?.user;
     const items = await this.basketRepository.find({
-      where: {},
+      where: { userId },
       relations: { color: true, size: true, discount: true, product: true },
     });
 
@@ -176,10 +187,11 @@ export class BasketService {
   }
 
   async removeFromBasket(basketDto: BasketDto) {
+    const { id: userId } = this.request?.user;
     const { colorId, productId, sizeId } = basketDto;
     let color: ProductColorEntity | undefined;
     let size: ProductSizeEntity | undefined;
-    let where: FindOptionsWhere<BasketEntity> = {};
+    let where: FindOptionsWhere<BasketEntity> = { userId };
     const product = await this.productService.findOneLean(productId);
     where.productId = product.id;
     if (product.type === ProductType.Coloring && !colorId) {
@@ -217,7 +229,8 @@ export class BasketService {
   }
 
   async removeFromBasketById(id: number) {
-    let basketItem = await this.basketRepository.findOneBy({ id });
+    const { id: userId } = this.request?.user;
+    let basketItem = await this.basketRepository.findOneBy({ id, userId });
     if (basketItem) {
       if (basketItem.count <= 1) {
         await this.basketRepository.delete({ id: basketItem.id });
@@ -234,6 +247,7 @@ export class BasketService {
   }
 
   async addCodeToBasket(discountDto: AddDiscountToBasketDto) {
+    const {id:userId} = this.request?.user
     const { code } = discountDto;
 
     const discount = await this.discountService.findDiscountByCode(code);
@@ -247,6 +261,7 @@ export class BasketService {
       throw new BadRequestException(BadRequestMessage.DiscountExpired);
     const existDiscount = await this.basketRepository.findOneBy({
       discountId: discount?.id,
+      userId
     });
     if (existDiscount)
       throw new BadRequestException(BadRequestMessage.DiscountAlreadyApplied);
@@ -257,6 +272,7 @@ export class BasketService {
         );
       const basketItem = await this.basketRepository.findOneBy({
         productId: discount?.productId,
+        userId
       });
       if (!basketItem)
         throw new BadRequestException(
@@ -265,7 +281,7 @@ export class BasketService {
       basketItem.discountId = discount.id;
       await this.basketRepository.save(basketItem);
     } else if (discount.type === DiscountType.Basket) {
-      const basketItem = await this.basketRepository.find();
+      const basketItem = await this.basketRepository.find({where:{userId}});
       if (!basketItem)
         throw new BadRequestException(BadRequestMessage.BasketIsEmpty);
       for (const item of basketItem) {
@@ -281,15 +297,29 @@ export class BasketService {
   }
 
   async removeDiscountFromBasket(discountDto: AddDiscountToBasketDto) {
+    const {id:userId} = this.request?.user
     const { code } = discountDto;
     const discount = await this.discountService.findDiscountByCode(code);
     if (!discount) throw new NotFoundException(NotFoundMessage.Discount);
     const existDiscount = await this.basketRepository.findOneBy({
+      userId,
       discountId: discount?.id,
     });
 
     if (!existDiscount) throw new NotFoundException(NotFoundMessage.Discount);
-    await this.basketRepository.delete({ id: discount.id });
+      const basketItems = await this.basketRepository.find({
+    where: {
+      userId,
+      discountId: discount.id,
+    },
+  });
+
+  if (!basketItems.length) throw new NotFoundException(NotFoundMessage.Discount);
+
+  for (const item of basketItems) {
+    item.discountId = null;
+    await this.basketRepository.save(item);
+  }
     return {
       message: PublicMessage.DeleteDiscount,
     };
