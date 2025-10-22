@@ -9,17 +9,16 @@ import {
   UpdateDateColumn,
 } from "typeorm";
 import { OtpEntity } from "./otp.entity";
+import { ProfileEntity } from "./profile.entity";
 
 @Entity(EntityNames.User)
 export class UserEntity extends BaseEntity {
-  @Column({ nullable: true })
-  first_name: string;
-  @Column({ nullable: true })
-  last_name: string;
   @Column({ nullable: true, unique: true })
   email: string;
   @Column({ nullable: true })
   password: string;
+  @Column({ nullable: true })
+  profileId: number;
   @Column({ nullable: true, unique: true })
   mobile: string;
   @Column({ default: false })
@@ -36,4 +35,8 @@ export class UserEntity extends BaseEntity {
   @OneToOne(() => OtpEntity, (otp) => otp.user)
   @JoinColumn()
   otp: OtpEntity;
+
+  @OneToOne(() => ProfileEntity, (profile) => profile.user)
+  @JoinColumn()
+  profile: ProfileEntity;
 }

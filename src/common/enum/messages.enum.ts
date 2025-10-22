@@ -5,16 +5,21 @@ export enum PublicMessage {
   CreateProductColor = "Created color of product successfully",
   CreateDiscount = "Created discount successfully",
   CreateBasket = "Created basket successfully",
+  CreateAddress = "Created address successfully",
+  CreateProfile = "Created profile successfully",
   UpdateProduct = "Updated product successfully",
   UpdateProductDetail = "Updated detail of product successfully",
   UpdateProductSize = "Updated size of product successfully",
   UpdateProductColor = "Updated color of product successfully",
   UpdateDiscount = "Updated discount successfully",
+  UpdateProfile = "Updated profile successfully",
+  UpdateAddress = "Updated address successfully",
   DeleteProduct = "Deleted product successfully",
   DeleteProductDetail = "Deleted detail of product successfully",
   DeleteProductSize = "Deleted size of product successfully",
   DeleteProductColor = "Deleted color of product successfully",
   DeleteDiscount = "Deleted discount successfully",
+  DeleteAddress = "Deleted address successfully",
   DeleteProductFromBasket = "Deleted product from basket successfully",
   DiscountApplied = "Discount applied successfully",
 }
@@ -45,6 +50,8 @@ export enum NotFoundMessage {
   Discount = "Not found discount",
   Basket = "Not found basket",
   User = "Not found user",
+  Address = "Not found address",
+  Profile = "Profile not found for this user",
 }
 
 export enum ConflictMessage {

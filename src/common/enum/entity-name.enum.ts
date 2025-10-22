@@ -10,4 +10,6 @@ export enum EntityNames {
   Payment = "payment",
   User = "user",
   Otp = "otp",
+  Profile = "profile",
+  UserAddress = "user_address",
 }
