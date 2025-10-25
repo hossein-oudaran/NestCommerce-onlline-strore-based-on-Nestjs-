@@ -7,6 +7,8 @@ export enum PublicMessage {
   CreateBasket = "Created basket successfully",
   CreateAddress = "Created address successfully",
   CreateProfile = "Created profile successfully",
+  CreateRole = "Created role successfully",
+  CreatePermission = "Created permission successfully",
   UpdateProduct = "Updated product successfully",
   UpdateProductDetail = "Updated detail of product successfully",
   UpdateProductSize = "Updated size of product successfully",
@@ -14,14 +16,19 @@ export enum PublicMessage {
   UpdateDiscount = "Updated discount successfully",
   UpdateProfile = "Updated profile successfully",
   UpdateAddress = "Updated address successfully",
+  UpdateRole = "Updated role successfully",
+  UpdatePermission = "Updated permission successfully",
   DeleteProduct = "Deleted product successfully",
   DeleteProductDetail = "Deleted detail of product successfully",
   DeleteProductSize = "Deleted size of product successfully",
   DeleteProductColor = "Deleted color of product successfully",
   DeleteDiscount = "Deleted discount successfully",
   DeleteAddress = "Deleted address successfully",
+  DeleteRole = "Deleted role successfully",
+  DeletePermission = "Deleted permission successfully",
   DeleteProductFromBasket = "Deleted product from basket successfully",
   DiscountApplied = "Discount applied successfully",
+  PermissionAssigned = "Permission assigned successfully",
 }
 
 export enum BadRequestMessage {
@@ -38,6 +45,7 @@ export enum BadRequestMessage {
   DiscountAlreadyApplied = "This discount has already been applied to the selected product.",
   InvalidDiscountProductConfig = "Invalid product discount configuration.",
   BasketIsEmpty = "Basket is empty",
+  PermissionNotAssignedToRole = "This permission is not assigned to the role",
 }
 
 export enum NotFoundMessage {
@@ -51,11 +59,19 @@ export enum NotFoundMessage {
   Basket = "Not found basket",
   User = "Not found user",
   Address = "Not found address",
+  Roles = "Not found roles",
+  Role = "Not found role",
+  RoleOrPermission = "Not found role or permission",
+  Permission = "Not found permission",
+  Permissions = "Not found permissions",
   Profile = "Profile not found for this user",
 }
 
 export enum ConflictMessage {
   DiscountCode = "Discount code already exists",
+  Role = "Role already exists",
+  Permission = "Permission already exists",
+  AlreadyAssigned = "This permission is already assigned to role",
 }
 
 export enum ZarinpalMessage {

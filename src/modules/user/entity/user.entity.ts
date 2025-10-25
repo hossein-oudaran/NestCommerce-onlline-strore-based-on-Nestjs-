@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   Entity,
   JoinColumn,
+  ManyToOne,
   OneToMany,
   OneToOne,
   UpdateDateColumn,
@@ -12,6 +13,7 @@ import {
 import { OtpEntity } from "./otp.entity";
 import { ProfileEntity } from "./profile.entity";
 import { BasketEntity } from "src/modules/basket/entity/basket.entity";
+import { RoleEntity } from "src/modules/RBAC/entities/role.entity";
 
 @Entity(EntityNames.User)
 export class UserEntity extends BaseEntity {
@@ -21,6 +23,8 @@ export class UserEntity extends BaseEntity {
   password: string;
   @Column({ nullable: true })
   profileId: number;
+  @Column({ nullable: true })
+  roleId: number;
   @Column({ nullable: true, unique: true })
   mobile: string;
   @Column({ default: false })
@@ -44,4 +48,9 @@ export class UserEntity extends BaseEntity {
 
   @OneToMany(() => BasketEntity, (basket) => basket.user)
   basket: BasketEntity;
+  @ManyToOne(() => RoleEntity, (role) => role.users, {
+    onDelete: "SET NULL",
+    onUpdate: "CASCADE",
+  })
+  role: RoleEntity;
 }

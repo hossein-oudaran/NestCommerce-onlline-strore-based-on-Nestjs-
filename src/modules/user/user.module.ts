@@ -10,10 +10,12 @@ import { ProfileEntity } from "./entity/profile.entity";
 import { ProfileService } from "./services/profile.service";
 import { AddressService } from "./services/address.service";
 import { AddressController } from "./controllers/address.controller";
+import { RbacModule } from "../RBAC/rbac.module";
 
 @Module({
   imports: [
     AuthModule,
+    RbacModule,
     TypeOrmModule.forFeature([
       UserEntity,
       UserAddressEntity,

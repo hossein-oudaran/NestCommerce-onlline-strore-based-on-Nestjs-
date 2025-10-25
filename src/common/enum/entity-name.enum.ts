@@ -12,4 +12,7 @@ export enum EntityNames {
   Otp = "otp",
   Profile = "profile",
   UserAddress = "user_address",
+  Role = "role",
+  Permission = "permission",
+  RolePermission = "role_permission",
 }

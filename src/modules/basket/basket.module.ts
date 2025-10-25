@@ -6,9 +6,11 @@ import { BasketController } from "./basket.controller";
 import { BasketService } from "./basket.service";
 import { DiscountModule } from "../discount/discount.module";
 import { AuthModule } from "../auth/auth.module";
+import { RbacModule } from "../RBAC/rbac.module";
 
 @Module({
   imports: [
+    RbacModule,
     AuthModule,
     ProductModule,
     DiscountModule,
