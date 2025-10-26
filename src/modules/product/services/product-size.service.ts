@@ -111,6 +111,14 @@ export class ProductSizeService {
   async find(productId: number) {
     const productSizes = await this.ProductSizeRepository.find({
       where: { productId },
+      relations: { images: true },
+      select: {
+        images: {
+          alt: true,
+          location: true,
+          name: true,
+        },
+      },
     });
     if (!productSizes)
       throw new NotFoundException(NotFoundMessage.ProductSizes);
@@ -119,7 +127,14 @@ export class ProductSizeService {
 
   async findOne(id: number) {
     const productSize = await this.ProductSizeRepository.findOne({
-      where: { id },
+      where: { id },relations:{images:true},select:{
+         images: {
+       alt:true,
+       location:true,
+       name:true,
+       
+        },
+      }
     });
     if (!productSize) throw new NotFoundException(NotFoundMessage.ProductSize);
     return productSize;

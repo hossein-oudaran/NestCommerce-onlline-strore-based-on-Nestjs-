@@ -9,6 +9,7 @@ export enum PublicMessage {
   CreateProfile = "Created profile successfully",
   CreateRole = "Created role successfully",
   CreatePermission = "Created permission successfully",
+  UploadImage = "Upload image successfully",
   UpdateProduct = "Updated product successfully",
   UpdateProductDetail = "Updated detail of product successfully",
   UpdateProductSize = "Updated size of product successfully",
@@ -26,6 +27,7 @@ export enum PublicMessage {
   DeleteAddress = "Deleted address successfully",
   DeleteRole = "Deleted role successfully",
   DeletePermission = "Deleted permission successfully",
+  DeleteImage = "Deleted image successfully",
   DeleteProductFromBasket = "Deleted product from basket successfully",
   DiscountApplied = "Discount applied successfully",
   PermissionAssigned = "Permission assigned successfully",
@@ -46,6 +48,7 @@ export enum BadRequestMessage {
   InvalidDiscountProductConfig = "Invalid product discount configuration.",
   BasketIsEmpty = "Basket is empty",
   PermissionNotAssignedToRole = "This permission is not assigned to the role",
+  InvalidVariantAttributesException = "ColorId and SizeId must not be provided for products of type SINGLE.",
 }
 
 export enum NotFoundMessage {
@@ -64,6 +67,7 @@ export enum NotFoundMessage {
   RoleOrPermission = "Not found role or permission",
   Permission = "Not found permission",
   Permissions = "Not found permissions",
+  Image = "Not found image",
   Profile = "Profile not found for this user",
 }
 

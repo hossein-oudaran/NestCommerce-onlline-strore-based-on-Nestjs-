@@ -130,6 +130,14 @@ export class ProductColorService {
   async find(productId: number) {
     const productColors = await this.ProductColorRepository.find({
       where: { productId },
+      relations: { images: true },
+      select: {
+        images: {
+          alt: true,
+          location: true,
+          name: true,
+        },
+      },
     });
     if (!productColors)
       throw new NotFoundException(NotFoundMessage.ProductColors);
@@ -139,6 +147,14 @@ export class ProductColorService {
   async findOne(id: number) {
     const productColor = await this.ProductColorRepository.findOne({
       where: { id },
+      relations: { images: true },
+      select: {
+        images: {
+          alt: true,
+          location: true,
+          name: true,
+        },
+      },
     });
     if (!productColor)
       throw new NotFoundException(NotFoundMessage.ProductColor);

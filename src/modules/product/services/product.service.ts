@@ -61,11 +61,16 @@ export class ProductService {
   async find() {
     const products = await this.productRepository.find({
       where: {},
-      relations: { colors: true, sizes: true, details: true },
+      relations: { colors: true, sizes: true, details: true, images: true },
       select: {
         details: {
           key: true,
           value: true,
+        },
+        images: {
+          alt: true,
+          location: true,
+          name: true,
         },
       },
     });
@@ -75,7 +80,14 @@ export class ProductService {
   async findOne(id: number) {
     const product = await this.productRepository.findOne({
       where: { id },
-      relations: { colors: true, sizes: true, details: true },
+      relations: { colors: true, sizes: true, details: true, images: true },
+      select: {
+        images: {
+          alt: true,
+          location: true,
+          name: true,
+        },
+      },
     });
     if (!product) throw new NotFoundException(NotFoundMessage.Product);
     return product;

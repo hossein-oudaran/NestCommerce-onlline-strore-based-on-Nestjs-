@@ -4,6 +4,7 @@ import { Column, Entity, ManyToOne, OneToMany } from "typeorm";
 import { ProductEntity } from "./product.entity";
 import { BasketEntity } from "src/modules/basket/entity/basket.entity";
 import { OrderItemsEntity } from "src/modules/order/entity/order-items.entity";
+import { ImageEntity } from "src/modules/image/entity/image.entity";
 
 @Entity(EntityNames.ProductSize)
 export class ProductSizeEntity extends BaseEntity {
@@ -33,6 +34,9 @@ export class ProductSizeEntity extends BaseEntity {
   @OneToMany(() => BasketEntity, (basket) => basket.size)
   baskets: BasketEntity[];
 
-    @OneToMany(() => OrderItemsEntity, (order) => order.size)
+  @OneToMany(() => OrderItemsEntity, (order) => order.size)
   orders: OrderItemsEntity[];
+
+  @OneToMany(() => ImageEntity, (images) => images.productSize)
+  images: ImageEntity[];
 }

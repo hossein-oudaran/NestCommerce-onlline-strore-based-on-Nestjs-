@@ -10,6 +10,7 @@ import { PaymentModule } from "./modules/payment/payment.module";
 import { AuthModule } from "./modules/auth/auth.module";
 import { UserModule } from "./modules/user/user.module";
 import { RbacModule } from "./modules/RBAC/rbac.module";
+import { ImageModule } from "./modules/image/image.module";
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { RbacModule } from "./modules/RBAC/rbac.module";
     PaymentModule,
     UserModule,
     RbacModule,
+    ImageModule,
   ],
   controllers: [],
   providers: [],

@@ -7,6 +7,7 @@ import { ProductType } from "../enum/type.enum";
 import { ProductColorEntity } from "./product-color.entity";
 import { BasketEntity } from "src/modules/basket/entity/basket.entity";
 import { OrderItemsEntity } from "src/modules/order/entity/order-items.entity";
+import { ImageEntity } from "src/modules/image/entity/image.entity";
 
 @Entity(EntityNames.Product)
 export class ProductEntity extends BaseEntity {
@@ -54,4 +55,7 @@ export class ProductEntity extends BaseEntity {
 
   @OneToMany(() => OrderItemsEntity, (order) => order.product)
   orders: OrderItemsEntity[];
+
+  @OneToMany(() => ImageEntity, (images) => images.product)
+  images: ImageEntity[];
 }

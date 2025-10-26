@@ -13,6 +13,13 @@ namespace NodeJS {
     ACCESS_TOKEN_SECRET: string;
     REFRESH_TOKEN_SECRET: string;
 
+ //* S3
+    S3_SECRET_KEY: string;
+    S3_ACCESS_KEY: string;
+
+    S3_BUCKET_NAME: string;
+    S3_ENDPOINT: string;
+
     //* ZARINPAL
 
     ZARINPAL_REQUEST_URL: string;
