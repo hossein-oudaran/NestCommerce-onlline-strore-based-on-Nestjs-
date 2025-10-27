@@ -49,6 +49,7 @@ export enum BadRequestMessage {
   BasketIsEmpty = "Basket is empty",
   PermissionNotAssignedToRole = "This permission is not assigned to the role",
   InvalidVariantAttributesException = "ColorId and SizeId must not be provided for products of type SINGLE.",
+  UserNotJoined = "User not joined yet",
 }
 
 export enum NotFoundMessage {
@@ -102,4 +103,6 @@ export enum AuthMessages {
   IncorrectOtp = "Otp code is incorrect",
   LogoutSuccessfully = "Logged out successfully",
   PasswordChangedSuccessfully = "Password changed successfully",
+  RoleNotAssigned = "No role assigned",
+  DoNotAccess = `You don't have access to this action`,
 }

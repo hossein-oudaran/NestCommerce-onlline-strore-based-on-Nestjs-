@@ -7,14 +7,23 @@ import {
   ParseIntPipe,
   Post,
   Put,
+
 } from "@nestjs/common";
 import { ApiConsumes, ApiTags } from "@nestjs/swagger";
 import { PermissionService } from "../services/permission.service";
 import { PermissionDto } from "../dto/rbac.dto";
 import { SwaggerConsumes } from "src/common/enum/swagger-consume.enum";
 
+import {
+  AccessPermission,
+
+} from "src/common/decorators/rbac.decorator";
+import { UserAuth } from "src/common/decorators/auth.decorator";
+
 @Controller("rbac")
 @ApiTags("Permission")
+@AccessPermission("all actions","write")
+@UserAuth()
 export class PermissionController {
   constructor(private readonly permissionService: PermissionService) {}
 

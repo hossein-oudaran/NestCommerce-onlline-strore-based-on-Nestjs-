@@ -16,5 +16,5 @@ export enum EntityNames {
   Permission = "permission",
   RolePermission = "role_permission",
   Image = "image",
-  
+  chatMessages = "chat_messages",
 }

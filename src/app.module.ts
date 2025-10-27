@@ -11,6 +11,7 @@ import { AuthModule } from "./modules/auth/auth.module";
 import { UserModule } from "./modules/user/user.module";
 import { RbacModule } from "./modules/RBAC/rbac.module";
 import { ImageModule } from "./modules/image/image.module";
+import { ChatModule } from "./modules/chat/chat.module";
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { ImageModule } from "./modules/image/image.module";
     UserModule,
     RbacModule,
     ImageModule,
+    ChatModule
   ],
   controllers: [],
   providers: [],

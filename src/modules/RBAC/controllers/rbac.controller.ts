@@ -6,14 +6,18 @@ import {
   Param,
   ParseIntPipe,
   Post,
+  UseGuards,
 } from "@nestjs/common";
 import { ApiConsumes, ApiTags } from "@nestjs/swagger";
 import { RbacService } from "../services/rbac.service";
 import { SwaggerConsumes } from "src/common/enum/swagger-consume.enum";
 import { AssignPermissionDto } from "../dto/rbac.dto";
+import { UserAuth } from "src/common/decorators/auth.decorator";
 
 @Controller("rbac")
 @ApiTags("assign")
+@UserAuth()
+@UseGuards()
 export class RbacController {
   constructor(private readonly rbacService: RbacService) {}
 
