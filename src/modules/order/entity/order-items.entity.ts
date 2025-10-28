@@ -13,9 +13,9 @@ export class OrderItemsEntity extends BaseEntity {
   @Column()
   productId: number;
   @Column({ nullable: true })
-  colorId: number;
+  colorId: number | null;
   @Column({ nullable: true })
-  sizeId: number;
+  sizeId: number | null;
   @Column({ nullable: true })
   count: number;
 

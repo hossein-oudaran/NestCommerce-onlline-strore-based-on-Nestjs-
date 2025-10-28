@@ -31,6 +31,7 @@ export enum PublicMessage {
   DeleteProductFromBasket = "Deleted product from basket successfully",
   DiscountApplied = "Discount applied successfully",
   PermissionAssigned = "Permission assigned successfully",
+  DefaultAddressUpdated = "Default address updated successfully",
 }
 
 export enum BadRequestMessage {
@@ -50,6 +51,8 @@ export enum BadRequestMessage {
   PermissionNotAssignedToRole = "This permission is not assigned to the role",
   InvalidVariantAttributesException = "ColorId and SizeId must not be provided for products of type SINGLE.",
   UserNotJoined = "User not joined yet",
+  PaymentAlreadyVerified = "Already verified  payment",
+
 }
 
 export enum NotFoundMessage {
@@ -69,6 +72,8 @@ export enum NotFoundMessage {
   Permission = "Not found permission",
   Permissions = "Not found permissions",
   Image = "Not found image",
+  Payment = "Not found payment",
+  Order = "Not found order",
   Profile = "Profile not found for this user",
 }
 

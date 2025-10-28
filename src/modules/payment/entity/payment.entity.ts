@@ -1,7 +1,8 @@
 import { BaseEntity } from "src/common/abstracts/base.entity";
 import { EntityNames } from "src/common/enum/entity-name.enum";
 import { OrderEntity } from "src/modules/order/entity/order.entity";
-import { Column, CreateDateColumn, Entity, OneToOne } from "typeorm";
+import { UserEntity } from "src/modules/user/entity/user.entity";
+import { Column, CreateDateColumn, Entity, ManyToOne, OneToOne } from "typeorm";
 
 @Entity(EntityNames.Payment)
 export class PaymentEntity extends BaseEntity {
@@ -19,8 +20,14 @@ export class PaymentEntity extends BaseEntity {
   orderId: number;
   @CreateDateColumn()
   created_at: Date;
+
   @OneToOne(() => OrderEntity, (order) => order.payment, {
     onDelete: "CASCADE",
   })
   order: OrderEntity;
+
+  @ManyToOne(() => UserEntity, (user) => user.payments, {
+    onDelete: "CASCADE",
+  })
+  user: UserEntity;
 }

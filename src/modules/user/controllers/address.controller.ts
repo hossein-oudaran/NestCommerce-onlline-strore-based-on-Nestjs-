@@ -44,4 +44,9 @@ export class AddressController {
   async delete(@Param("id", ParseIntPipe) id: number) {
     return await this.addressService.deleteAddress(id);
   }
+
+  @Put("/set-default/:addressId")
+  async setDefaultAddress(@Param("addressId", ParseIntPipe) addressId: number) {
+    return await this.addressService.setDefaultAddress(addressId);
+  }
 }

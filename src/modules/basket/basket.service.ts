@@ -161,6 +161,9 @@ export class BasketService {
         active_discount: product.active_discount || false,
         discountCode: effectiveDiscount?.code || null,
         count,
+        sizeId: size?.id || null,
+  colorId: color?.id || null,
+     
       });
     }
 
@@ -247,7 +250,7 @@ export class BasketService {
   }
 
   async addCodeToBasket(discountDto: AddDiscountToBasketDto) {
-    const {id:userId} = this.request?.user
+    const { id: userId } = this.request?.user;
     const { code } = discountDto;
 
     const discount = await this.discountService.findDiscountByCode(code);
@@ -261,7 +264,7 @@ export class BasketService {
       throw new BadRequestException(BadRequestMessage.DiscountExpired);
     const existDiscount = await this.basketRepository.findOneBy({
       discountId: discount?.id,
-      userId
+      userId,
     });
     if (existDiscount)
       throw new BadRequestException(BadRequestMessage.DiscountAlreadyApplied);
@@ -272,7 +275,7 @@ export class BasketService {
         );
       const basketItem = await this.basketRepository.findOneBy({
         productId: discount?.productId,
-        userId
+        userId,
       });
       if (!basketItem)
         throw new BadRequestException(
@@ -281,7 +284,9 @@ export class BasketService {
       basketItem.discountId = discount.id;
       await this.basketRepository.save(basketItem);
     } else if (discount.type === DiscountType.Basket) {
-      const basketItem = await this.basketRepository.find({where:{userId}});
+      const basketItem = await this.basketRepository.find({
+        where: { userId },
+      });
       if (!basketItem)
         throw new BadRequestException(BadRequestMessage.BasketIsEmpty);
       for (const item of basketItem) {
@@ -297,7 +302,7 @@ export class BasketService {
   }
 
   async removeDiscountFromBasket(discountDto: AddDiscountToBasketDto) {
-    const {id:userId} = this.request?.user
+    const { id: userId } = this.request?.user;
     const { code } = discountDto;
     const discount = await this.discountService.findDiscountByCode(code);
     if (!discount) throw new NotFoundException(NotFoundMessage.Discount);
@@ -307,19 +312,20 @@ export class BasketService {
     });
 
     if (!existDiscount) throw new NotFoundException(NotFoundMessage.Discount);
-      const basketItems = await this.basketRepository.find({
-    where: {
-      userId,
-      discountId: discount.id,
-    },
-  });
+    const basketItems = await this.basketRepository.find({
+      where: {
+        userId,
+        discountId: discount.id,
+      },
+    });
 
-  if (!basketItems.length) throw new NotFoundException(NotFoundMessage.Discount);
+    if (!basketItems.length)
+      throw new NotFoundException(NotFoundMessage.Discount);
 
-  for (const item of basketItems) {
-    item.discountId = null;
-    await this.basketRepository.save(item);
-  }
+    for (const item of basketItems) {
+      item.discountId = null;
+      await this.basketRepository.save(item);
+    }
     return {
       message: PublicMessage.DeleteDiscount,
     };

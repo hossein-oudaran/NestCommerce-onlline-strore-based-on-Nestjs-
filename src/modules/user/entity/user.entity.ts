@@ -14,6 +14,8 @@ import { OtpEntity } from "./otp.entity";
 import { ProfileEntity } from "./profile.entity";
 import { BasketEntity } from "src/modules/basket/entity/basket.entity";
 import { RoleEntity } from "src/modules/RBAC/entities/role.entity";
+import { PaymentEntity } from "src/modules/payment/entity/payment.entity";
+import { OrderEntity } from "src/modules/order/entity/order.entity";
 
 @Entity(EntityNames.User)
 export class UserEntity extends BaseEntity {
@@ -53,4 +55,10 @@ export class UserEntity extends BaseEntity {
     onUpdate: "CASCADE",
   })
   role: RoleEntity;
+
+  @OneToMany(() => PaymentEntity, (payment) => payment.user)
+  payments: PaymentEntity[];
+
+  @OneToMany(() => OrderEntity, (order) => order.user)
+orders: OrderEntity[];
 }

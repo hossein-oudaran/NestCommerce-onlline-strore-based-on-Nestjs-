@@ -5,19 +5,24 @@ import {
   CreateDateColumn,
   Entity,
   JoinColumn,
+  ManyToOne,
   OneToMany,
   OneToOne,
 } from "typeorm";
 import { OrderStatus } from "../enum/order-status.enum";
 import { OrderItemsEntity } from "./order-items.entity";
 import { PaymentEntity } from "src/modules/payment/entity/payment.entity";
+import { UserEntity } from "src/modules/user/entity/user.entity";
+import { UserAddressEntity } from "src/modules/user/entity/address.entity";
 
 @Entity(EntityNames.Order)
 export class OrderEntity extends BaseEntity {
+  @Column()
+  userId: number;
   @Column({ type: "enum", enum: OrderStatus, default: OrderStatus.Pending })
   status: string;
   @Column()
-  address: string;
+  addressId: number;
   @Column({ nullable: true })
   paymentId: number;
   @Column()
@@ -39,4 +44,10 @@ export class OrderEntity extends BaseEntity {
   })
   @JoinColumn()
   payment: PaymentEntity;
+
+  @ManyToOne(() => UserEntity, (user) => user.orders, { onDelete: "CASCADE" })
+  user: UserEntity;
+
+  @ManyToOne(() => UserAddressEntity, { eager: true, onDelete: "SET NULL" })
+  address: UserAddressEntity;
 }

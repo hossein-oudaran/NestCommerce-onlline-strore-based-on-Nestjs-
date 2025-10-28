@@ -9,9 +9,10 @@ export class UserAddressDto {
   city: string;
   @ApiProperty()
   address: string;
-
+  @ApiProperty({ default: false })
+  isDefault: boolean;
   @ApiPropertyOptional()
   postal_code: string;
 }
 
-export class UpdateAddressDto extends PartialType(UserAddressDto){}
+export class UpdateAddressDto extends PartialType(UserAddressDto) {}

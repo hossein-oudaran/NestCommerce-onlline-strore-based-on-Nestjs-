@@ -31,6 +31,7 @@ export class AddressService {
       postal_code,
       province,
       title = "my address",
+      isDefault = false,
     } = addressDto;
     const { id: userId } = this.request?.user;
     const user = await this.userRepository.findOne({
@@ -40,6 +41,11 @@ export class AddressService {
 
     if (!user || !user.profile)
       throw new BadRequestException(NotFoundMessage.Profile);
+
+    if (isDefault) {
+      await this.userAddressRepository.update({ userId }, { isDefault: false });
+    }
+
     const userAddress = this.userAddressRepository.create({
       address,
       city,
@@ -48,6 +54,7 @@ export class AddressService {
       title,
       userId,
       profile: user.profile,
+      isDefault: isDefault || false,
     });
     await this.userAddressRepository.save(userAddress);
 
@@ -58,7 +65,8 @@ export class AddressService {
 
   async updateAddress(id: number, updateAddressDto: UpdateAddressDto) {
     const { id: userId } = this.request.user;
-    const { address, city, postal_code, province, title } = updateAddressDto;
+    const { address, city, postal_code, province, title, isDefault } =
+      updateAddressDto;
     let userAddress = await this.userAddressRepository.findOne({
       where: { id, userId },
     });
@@ -68,6 +76,13 @@ export class AddressService {
       if (postal_code) userAddress.postal_code = postal_code;
       if (province) userAddress.province = province;
       if (title) userAddress.title = title;
+      if (isDefault) {
+        await this.userAddressRepository.update(
+          { userId },
+          { isDefault: false }
+        );
+        userAddress.isDefault = true;
+      }
     } else {
       userAddress = this.userAddressRepository.create({
         address,
@@ -102,4 +117,19 @@ export class AddressService {
       message: PublicMessage.DeleteAddress,
     };
   }
+
+  async setDefaultAddress(addressId: number) {
+  const { id: userId } = this.request.user;
+
+  const address = await this.userAddressRepository.findOne({ where: { id: addressId, userId } });
+  if (!address) throw new NotFoundException(NotFoundMessage.Address);
+
+  await this.userAddressRepository.update({ userId }, { isDefault: false });
+
+ 
+  address.isDefault = true;
+  await this.userAddressRepository.save(address);
+
+  return { message: PublicMessage.DefaultAddressUpdated };
+}
 }

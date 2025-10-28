@@ -8,15 +8,20 @@ import { DiscountModule } from "../discount/discount.module";
 import { HttpApiModule } from "../http/http.module";
 import { BasketService } from "../basket/basket.service";
 import { BasketEntity } from "../basket/entity/basket.entity";
+import { AuthModule } from "../auth/auth.module";
+import { OrderEntity } from "../order/entity/order.entity";
+import { UserAddressEntity } from "../user/entity/address.entity";
+import { OrderItemsEntity } from "../order/entity/order-items.entity";
 
 @Module({
   imports: [
+    AuthModule,
     ProductModule,
     DiscountModule,
     HttpApiModule,
-    TypeOrmModule.forFeature([PaymentEntity,BasketEntity]),
+    TypeOrmModule.forFeature([PaymentEntity, BasketEntity, OrderEntity,UserAddressEntity,OrderItemsEntity]),
   ],
-  providers: [BasketService,PaymentService],
+  providers: [BasketService, PaymentService],
   controllers: [PaymentController],
   exports: [],
 })

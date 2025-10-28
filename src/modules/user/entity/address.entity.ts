@@ -17,6 +17,8 @@ export class UserAddressEntity extends BaseEntity {
   postal_code: string;
   @Column()
   userId: number;
+  @Column({ default: true })
+  isDefault: boolean;
   @CreateDateColumn()
   created_at: Date;
 
