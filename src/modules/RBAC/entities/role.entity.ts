@@ -8,8 +8,13 @@ import { RolePermissionEntity } from "./role-permission.entity";
 export class RoleEntity extends BaseEntity {
   @Column()
   title: string;
+  @Column({ nullable: true})
+  slug: string;
 
-  @OneToMany(() => RolePermissionEntity, (rolePermission) => rolePermission.role)
+  @OneToMany(
+    () => RolePermissionEntity,
+    (rolePermission) => rolePermission.role
+  )
   permissions: RolePermissionEntity[];
 
   @OneToMany(() => UserEntity, (user) => user.role)

@@ -12,6 +12,7 @@ import {
   NotFoundMessage,
   PublicMessage,
 } from "src/common/enum/messages.enum";
+import { createSlug, randomId } from "src/common/utils/functions.utils";
 
 @Injectable()
 export class RoleService {
@@ -20,7 +21,13 @@ export class RoleService {
   ) {}
 
   async createRole(roleDto: RoleDto) {
-    const { title } = roleDto;
+    let { title, slug } = roleDto;
+    let slugData = slug ?? title;
+    slug = createSlug(slugData);
+    const isSLugExist = await this.checkRoleBySlug(slug);
+    if (isSLugExist) {
+      slug += `-${randomId()}`;
+    }
     let role = await this.roleRepository.findOneBy({ title });
     if (role) throw new ConflictException(ConflictMessage.Role);
     role = this.roleRepository.create({ title });
@@ -63,5 +70,10 @@ export class RoleService {
 
     if (!role) throw new NotFoundException(NotFoundMessage.Role);
     return role;
+  }
+
+  async checkRoleBySlug(slug: string) {
+    const blog = await this.roleRepository.findOneBy({ slug });
+    return blog;
   }
 }

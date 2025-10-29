@@ -1,6 +1,5 @@
 import { Body, Controller, Get, Post, Put } from "@nestjs/common";
 import { ApiConsumes, ApiTags } from "@nestjs/swagger";
-
 import { SwaggerConsumes } from "src/common/enum/swagger-consume.enum";
 import { CreateProfileDto, UpdateProfileDto } from "../dto/profile.dto";
 import { UserAuth } from "src/common/decorators/auth.decorator";
@@ -9,7 +8,7 @@ import { ProfileService } from "../services/profile.service";
 @Controller("user/profile")
 @ApiTags("Profile")
 @UserAuth()
-export class UserController {
+export class ProfileController {
   constructor(private readonly profileService: ProfileService) {}
 
   @Post()

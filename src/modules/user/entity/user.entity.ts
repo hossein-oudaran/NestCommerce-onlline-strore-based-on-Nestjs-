@@ -27,10 +27,13 @@ export class UserEntity extends BaseEntity {
   profileId: number;
   @Column({ nullable: true })
   roleId: number;
+
   @Column({ nullable: true, unique: true })
   mobile: string;
   @Column({ default: false })
   mobile_verify: boolean;
+  @Column({ default: false })
+  isProtected: boolean;
   @CreateDateColumn()
   created_at: Date;
   @UpdateDateColumn()
@@ -60,5 +63,5 @@ export class UserEntity extends BaseEntity {
   payments: PaymentEntity[];
 
   @OneToMany(() => OrderEntity, (order) => order.user)
-orders: OrderEntity[];
+  orders: OrderEntity[];
 }

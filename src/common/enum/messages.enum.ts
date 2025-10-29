@@ -20,6 +20,7 @@ export enum PublicMessage {
   UpdateProfile = "Updated profile successfully",
   UpdateAddress = "Updated address successfully",
   UpdateRole = "Updated role successfully",
+  DeleteUser= "Delete user successfully",
   UpdatePermission = "Updated permission successfully",
   DeleteProduct = "Deleted product successfully",
   DeleteProductDetail = "Deleted detail of product successfully",
@@ -59,6 +60,8 @@ export enum BadRequestMessage {
   OrderNotPacked = "Order not packed",
   OrderNotInTransit = "Order not in transit",
   CannotCancelOrder = "You cant canceled this order",
+  CannotChangeAdmin = "You cant change admin role",
+  CannotDeleteAdmin = "You cant delete admin role",
 }
 
 export enum NotFoundMessage {
@@ -71,6 +74,7 @@ export enum NotFoundMessage {
   Discount = "Not found discount",
   Basket = "Not found basket",
   User = "Not found user",
+  Users = "Not found users",
   Address = "Not found address",
   Roles = "Not found roles",
   Role = "Not found role",

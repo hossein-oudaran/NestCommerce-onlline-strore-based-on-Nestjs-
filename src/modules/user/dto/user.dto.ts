@@ -1,4 +1,9 @@
-import { PartialType } from "@nestjs/swagger";
+import { ApiProperty, PartialType } from "@nestjs/swagger";
 
-export class CreateUserDto {}
-export class UpdateUserDto extends PartialType(CreateUserDto) {}
+export class UserDto {
+  @ApiProperty()
+  userId: number;
+  @ApiProperty()
+  roleId: number;
+}
+export class UpdateUserDto extends PartialType(UserDto) {}

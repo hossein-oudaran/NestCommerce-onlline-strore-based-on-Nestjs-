@@ -20,7 +20,6 @@ import { ChangePasswordDto, LoginDto, SignupDto } from "./dto/basic.dto";
 import { compareSync, genSaltSync, hashSync } from "bcrypt";
 import { REQUEST } from "@nestjs/core";
 import { Request } from "express";
-import { IUser } from "../user/interface/user-request.interface";
 
 @Injectable({ scope: Scope.REQUEST })
 export class AuthService {
@@ -133,6 +132,8 @@ export class AuthService {
       message: AuthMessages.LoginSuccessfully,
     };
   }
+
+
 
   async logout() {
     const { id: userId } = this.request.user;

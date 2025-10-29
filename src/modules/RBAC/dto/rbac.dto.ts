@@ -1,9 +1,11 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
-import { IsNumber, IsNumberString } from "class-validator";
+import {  IsNumberString } from "class-validator";
 
 export class RoleDto {
   @ApiProperty()
   title: string;
+  @ApiPropertyOptional()
+  slug: string;
 }
 
 export class PermissionDto {

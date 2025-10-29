@@ -13,7 +13,7 @@ import {
   NotFoundMessage,
   PublicMessage,
 } from "src/common/enum/messages.enum";
-import { toBoolean } from "src/common/utils/functions.utils";
+import { createSlug, randomId, toBoolean } from "src/common/utils/functions.utils";
 
 @Injectable()
 export class ProductService {
@@ -23,7 +23,7 @@ export class ProductService {
   ) {}
 
   async create(productDto: CreateProductDto) {
-    const {
+    let {
       title,
       slug,
       content,
@@ -34,7 +34,12 @@ export class ProductService {
       discount,
       price,
     } = productDto;
-
+    let slugData = slug ?? title;
+    slug = createSlug(slugData);
+    const isSLugExist = await this.checkProductBySlug(slug);
+    if (isSLugExist) {
+      slug += `-${randomId()}`;
+    }
     const productObject: DeepPartial<ProductEntity> = {
       title,
       slug,
@@ -135,5 +140,10 @@ export class ProductService {
     const product = await this.productRepository.findOneBy({ id });
     if (!product) throw new NotFoundException(NotFoundMessage.Product);
     return product;
+  }
+
+  async checkProductBySlug(slug: string) {
+    const blog = await this.productRepository.findOneBy({ slug });
+    return blog;
   }
 }
