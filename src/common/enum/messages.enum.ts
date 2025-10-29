@@ -9,6 +9,8 @@ export enum PublicMessage {
   CreateProfile = "Created profile successfully",
   CreateRole = "Created role successfully",
   CreatePermission = "Created permission successfully",
+  ChangeStatus = "Changes status successfully",
+  Canceled = "Cancel successfully",
   UploadImage = "Upload image successfully",
   UpdateProduct = "Updated product successfully",
   UpdateProductDetail = "Updated detail of product successfully",
@@ -52,7 +54,11 @@ export enum BadRequestMessage {
   InvalidVariantAttributesException = "ColorId and SizeId must not be provided for products of type SINGLE.",
   UserNotJoined = "User not joined yet",
   PaymentAlreadyVerified = "Already verified  payment",
-
+  OrderNotPaid = "Order not in paid queue",
+  OrderNotProcess = "Order not in process queue",
+  OrderNotPacked = "Order not packed",
+  OrderNotInTransit = "Order not in transit",
+  CannotCancelOrder = "You cant canceled this order",
 }
 
 export enum NotFoundMessage {

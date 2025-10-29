@@ -12,6 +12,7 @@ import { UserModule } from "./modules/user/user.module";
 import { RbacModule } from "./modules/RBAC/rbac.module";
 import { ImageModule } from "./modules/image/image.module";
 import { ChatModule } from "./modules/chat/chat.module";
+import { OrderModule } from "./modules/order/order.module";
 
 @Module({
   imports: [
@@ -28,7 +29,8 @@ import { ChatModule } from "./modules/chat/chat.module";
     UserModule,
     RbacModule,
     ImageModule,
-    ChatModule
+    ChatModule,
+    OrderModule,
   ],
   controllers: [],
   providers: [],
