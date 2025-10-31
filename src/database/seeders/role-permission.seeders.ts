@@ -48,7 +48,19 @@ export class RolePermissionSeeder {
     }
 
     for (const role of roles) {
-      for (const perm of permissions) {
+      let allowedPermissions: PermissionEntity[] = [];
+
+      if (role.title === "SUPER_ADMIN") {
+        allowedPermissions = permissions;
+      }
+
+      if (role.title === "USER") {
+        allowedPermissions = permissions.filter((p) =>
+          ["read_products"].includes(p.title)
+        );
+      }
+
+      for (const perm of allowedPermissions) {
         const exists = await rolePermissionRepo.findOne({
           where: { role: { id: role.id }, permission: { id: perm.id } },
         });

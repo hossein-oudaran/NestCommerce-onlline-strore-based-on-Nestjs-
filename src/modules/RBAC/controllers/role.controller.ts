@@ -13,13 +13,11 @@ import { ApiConsumes, ApiTags } from "@nestjs/swagger";
 import { SwaggerConsumes } from "src/common/enum/swagger-consume.enum";
 import { RoleDto } from "../dto/rbac.dto";
 import { RoleService } from "../services/role.service";
-import { UserAuth } from "src/common/decorators/auth.decorator";
 import { AccessPermission, Permissions } from "src/common/decorators/rbac.decorator";
 
 @Controller("rbac")
 @ApiTags("Role")
-@AccessPermission("all actions","write","test7")
-@UserAuth()
+@AccessPermission("all_actions")
 export class RoleController {
   constructor(private roleService: RoleService) {}
 

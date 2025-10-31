@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from "@nestjs/swagger";
-import { IsOptional, Length } from "class-validator";
+import { IsMobilePhone, IsOptional, Length } from "class-validator";
 import { Gender } from "../enum/gender.enum";
+import { AuthMessages } from "src/common/enum/messages.enum";
 
 export class CreateProfileDto {
   @ApiPropertyOptional()
@@ -16,6 +17,12 @@ export class CreateProfileDto {
   gender: string;
   @ApiPropertyOptional({ nullable: true, example: "2024-08-17T05:46:56.602Z" })
   birthday: Date;
+}
+
+export class AddAdminMobileDto {
+  @ApiProperty()
+  @IsMobilePhone("fa-IR", {}, { message: AuthMessages.IncorrectMobileFormat })
+  mobile: string;
 }
 
 export class UpdateProfileDto extends PartialType(CreateProfileDto) {}

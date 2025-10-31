@@ -12,9 +12,11 @@ import { ApiConsumes, ApiTags } from "@nestjs/swagger";
 import { DiscountService } from "./discount.service";
 import { SwaggerConsumes } from "src/common/enum/swagger-consume.enum";
 import { CreateDiscountDto, UpdateDiscountDto } from "./dto/discount.sto";
+import { AccessPermission } from "src/common/decorators/rbac.decorator";
 
 @Controller("Discount")
 @ApiTags("Discount")
+@AccessPermission("all_actions")
 export class DiscountController {
   constructor(private readonly discountService: DiscountService) {}
 

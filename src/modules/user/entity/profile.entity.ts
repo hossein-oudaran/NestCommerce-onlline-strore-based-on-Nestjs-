@@ -6,13 +6,12 @@ import { UserAddressEntity } from "./address.entity";
 
 @Entity(EntityNames.Profile)
 export class ProfileEntity extends BaseEntity {
-  @Column()
+  @Column({ nullable: true })
   nick_name: string;
   @Column({ nullable: true })
   bio: string;
   @Column({ nullable: true })
   gender: string;
-
   @Column({ nullable: true })
   birthday: Date;
   @Column()

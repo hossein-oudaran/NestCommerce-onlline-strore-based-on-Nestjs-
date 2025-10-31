@@ -4,9 +4,10 @@ import { TypeOrmModule } from "@nestjs/typeorm";
 import { OrderEntity } from "./entity/order.entity";
 import { OrderService } from "./order.service";
 import { OrderController } from "./order.controller";
+import { RbacModule } from "../RBAC/rbac.module";
 
 @Module({
-  imports: [AuthModule, TypeOrmModule.forFeature([OrderEntity])],
+  imports: [AuthModule,RbacModule, TypeOrmModule.forFeature([OrderEntity])],
   providers: [OrderService],
   controllers: [OrderController],
   exports: [],

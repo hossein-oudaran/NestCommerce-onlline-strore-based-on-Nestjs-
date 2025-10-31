@@ -27,7 +27,8 @@ export class UserEntity extends BaseEntity {
   profileId: number;
   @Column({ nullable: true })
   roleId: number;
-
+  @Column({nullable: true, default: 0})
+  reset_password_count: number;
   @Column({ nullable: true, unique: true })
   mobile: string;
   @Column({ default: false })
@@ -44,7 +45,7 @@ export class UserEntity extends BaseEntity {
   hashed_refresh_token: string | null;
 
   @OneToOne(() => OtpEntity, (otp) => otp.user)
-  @JoinColumn()
+ 
   otp: OtpEntity;
 
   @OneToOne(() => ProfileEntity, (profile) => profile.user)

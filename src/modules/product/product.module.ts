@@ -12,9 +12,13 @@ import { ProductSizeService } from "./services/product-size.service";
 import { ProductSizeController } from "./controllers/product-size.controller";
 import { ProductColorController } from "./controllers/product-color.controller";
 import { ProductColorService } from "./services/product-color.service";
+import { RbacModule } from "../RBAC/rbac.module";
+import { AuthModule } from "../auth/auth.module";
 
 @Module({
   imports: [
+    RbacModule,
+    AuthModule,
     TypeOrmModule.forFeature([
       ProductEntity,
       ProductColorEntity,

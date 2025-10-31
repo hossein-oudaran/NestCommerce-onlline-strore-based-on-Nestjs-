@@ -12,6 +12,7 @@ namespace NodeJS {
     //*JWT
     ACCESS_TOKEN_SECRET: string;
     REFRESH_TOKEN_SECRET: string;
+    RESET_PASSWORD_SECRET: string;
 
  //* S3
     S3_SECRET_KEY: string;

@@ -1,5 +1,4 @@
 import {
-  Body,
   Controller,
   Delete,
   Get,
@@ -9,9 +8,11 @@ import {
 } from "@nestjs/common";
 import { ApiTags } from "@nestjs/swagger";
 import { userService } from "../services/user.service";
+import { AccessPermission } from "src/common/decorators/rbac.decorator";
 
 @Controller("user")
 @ApiTags("User")
+@AccessPermission("all_actions")
 export class UserController {
   constructor(private readonly userService: userService) {}
 

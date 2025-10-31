@@ -14,9 +14,11 @@ import { SwaggerConsumes } from "src/common/enum/swagger-consume.enum";
 import { UploadFileS3 } from "src/common/interceptor/upload-file.interceptor";
 import { UploadedOptionalFile } from "src/common/decorators/multer.decorator";
 import { CreateImageDto } from "./dto/image.dto";
+import { AccessPermission } from "src/common/decorators/rbac.decorator";
 
 @Controller("image")
 @ApiTags("Image")
+@AccessPermission("all_actions")
 export class ImageController {
   constructor(private readonly imageService: ImageService) {}
 

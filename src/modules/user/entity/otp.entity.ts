@@ -1,6 +1,6 @@
 import { BaseEntity } from "src/common/abstracts/base.entity";
 import { EntityNames } from "src/common/enum/entity-name.enum";
-import { Column, Entity, OneToOne } from "typeorm";
+import { Column, Entity, JoinColumn, OneToOne } from "typeorm";
 import { UserEntity } from "./user.entity";
 
 @Entity(EntityNames.Otp)
@@ -13,5 +13,6 @@ export class OtpEntity extends BaseEntity {
   userId: number;
 
   @OneToOne(() => UserEntity, (user) => user.otp, { onDelete: "CASCADE" })
+  @JoinColumn()
   user: UserEntity;
 }

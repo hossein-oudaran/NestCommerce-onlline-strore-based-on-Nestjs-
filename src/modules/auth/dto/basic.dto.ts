@@ -71,6 +71,18 @@ export class ChangePasswordDto {
   confirmPassword: string;
 }
 
+export class ResetPasswordDto {
+  
+  @ApiProperty()
+  @IsString()
+  @Length(8, 20, { message: AuthMessages.IncorrectPassword })
+  newPassword: string;
+  @ApiProperty()
+  @IsString()
+  @ConfirmedPassword("newPassword")
+  confirm: string;
+}
+
 export class ChangeEmailDto {
   @IsEmail()
   @IsNotEmpty()

@@ -2,10 +2,11 @@ import { Controller, Get, Param, ParseIntPipe, Put } from "@nestjs/common";
 import { ApiTags } from "@nestjs/swagger";
 import { OrderService } from "./order.service";
 import { UserAuth } from "src/common/decorators/auth.decorator";
+import { AccessPermission } from "src/common/decorators/rbac.decorator";
 
 @Controller("order")
 @ApiTags("Order")
-@UserAuth()
+@AccessPermission("all_actions")
 export class OrderController {
   constructor(private readonly orderService: OrderService) {}
 

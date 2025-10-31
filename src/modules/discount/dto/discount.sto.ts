@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from "@nestjs/swagger";
 import { DiscountType } from "../enum/type.enum";
-import { IsDateString } from "class-validator";
+import { IsDateString, IsOptional } from "class-validator";
 
 export class CreateDiscountDto {
   @ApiProperty()
@@ -12,6 +12,7 @@ export class CreateDiscountDto {
   @ApiPropertyOptional()
   limit: number;
   @ApiPropertyOptional()
+  @IsOptional()
   @IsDateString({}, { message: "expires_in must be a valid ISO date string." })
   expires_in: string;
 

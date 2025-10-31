@@ -20,7 +20,7 @@ export enum PublicMessage {
   UpdateProfile = "Updated profile successfully",
   UpdateAddress = "Updated address successfully",
   UpdateRole = "Updated role successfully",
-  DeleteUser= "Delete user successfully",
+  DeleteUser = "Delete user successfully",
   UpdatePermission = "Updated permission successfully",
   DeleteProduct = "Deleted product successfully",
   DeleteProductDetail = "Deleted detail of product successfully",
@@ -35,6 +35,8 @@ export enum PublicMessage {
   DiscountApplied = "Discount applied successfully",
   PermissionAssigned = "Permission assigned successfully",
   DefaultAddressUpdated = "Default address updated successfully",
+  ResetPasswordSuccessfully = "Reset password successfully",
+  AdminMobileAdded = "Mobile number added to admin user",
 }
 
 export enum BadRequestMessage {
@@ -74,6 +76,7 @@ export enum NotFoundMessage {
   Discount = "Not found discount",
   Basket = "Not found basket",
   User = "Not found user",
+  Admin = "Not found admin",
   Users = "Not found users",
   Address = "Not found address",
   Roles = "Not found roles",
@@ -92,6 +95,7 @@ export enum ConflictMessage {
   Role = "Role already exists",
   Permission = "Permission already exists",
   AlreadyAssigned = "This permission is already assigned to role",
+  MobileAlreadyUsed = "Mobile already used in profile",
 }
 
 export enum ZarinpalMessage {
@@ -118,6 +122,10 @@ export enum AuthMessages {
   IncorrectOtp = "Otp code is incorrect",
   LogoutSuccessfully = "Logged out successfully",
   PasswordChangedSuccessfully = "Password changed successfully",
+  PasswordResetSuccessfully = "Password reset successfully",
   RoleNotAssigned = "No role assigned",
-  DoNotAccess = `You don't have access to this action`,
+  DoNotAccess = "You don't have access to this action",
+  ResetToken = "Reset token created successfully",
+  VerifiedOtp = "Otp verified successfully",
+  InvalidReq = "Invalid request body",
 }

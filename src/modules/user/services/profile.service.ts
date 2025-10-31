@@ -1,12 +1,13 @@
 import {
   BadRequestException,
+  ConflictException,
   Inject,
   Injectable,
   NotFoundException,
   Scope,
   UnauthorizedException,
 } from "@nestjs/common";
-import { CreateProfileDto, UpdateProfileDto } from "../dto/profile.dto";
+import { AddAdminMobileDto, CreateProfileDto, UpdateProfileDto } from "../dto/profile.dto";
 import { InjectRepository } from "@nestjs/typeorm";
 import { UserEntity } from "../entity/user.entity";
 import { Repository } from "typeorm";
@@ -14,6 +15,7 @@ import { REQUEST } from "@nestjs/core";
 import { Request } from "express";
 import {
   AuthMessages,
+  ConflictMessage,
   NotFoundMessage,
   PublicMessage,
 } from "src/common/enum/messages.enum";
@@ -21,16 +23,18 @@ import { ProfileEntity } from "../entity/profile.entity";
 
 import { isDate } from "class-validator";
 import { Gender } from "../enum/gender.enum";
+import { RoleEntity } from "src/modules/RBAC/entities/role.entity";
 
 @Injectable({ scope: Scope.REQUEST })
 export class ProfileService {
   constructor(
-    
     @InjectRepository(UserEntity)
     private userRepository: Repository<UserEntity>,
     @InjectRepository(ProfileEntity)
     private profileRepository: Repository<ProfileEntity>,
-   
+    @InjectRepository(RoleEntity)
+    private roleRepository: Repository<RoleEntity>,
+
     @Inject(REQUEST) private request: Request
   ) {}
 
@@ -47,6 +51,7 @@ export class ProfileService {
       nick_name,
       userId,
     });
+
     user.profile = userProfile;
     await this.profileRepository.save(userProfile);
     await this.userRepository.save(user);
@@ -111,5 +116,28 @@ export class ProfileService {
     const user = await this.userRepository.findOneBy({ id });
     if (!user) throw new NotFoundException(NotFoundMessage.User);
     return user;
+  }
+
+  async addMobileForAdmin(addMobileDto:AddAdminMobileDto) {
+    const {mobile} = addMobileDto
+    const role = await this.roleRepository.findOne({
+      where: { title: "SUPER_ADMIN" },
+    });
+    if (!role) throw new BadRequestException(NotFoundMessage.Admin);
+    const adminUser = await this.userRepository.findOne({
+      where: { roleId: role.id },
+    });
+    if (!adminUser) throw new BadRequestException(NotFoundMessage.Admin);
+    if (adminUser.mobile)
+      throw new ConflictException(ConflictMessage.MobileAlreadyUsed);
+    adminUser.mobile = mobile;
+    adminUser.mobile_verify = false;
+
+    await this.userRepository.save(adminUser);
+
+    return {
+      message: PublicMessage.AdminMobileAdded,
+      userId: adminUser.id,
+    };
   }
 }

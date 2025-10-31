@@ -13,13 +13,23 @@ import { UserEntity } from "../user/entity/user.entity";
 import { Repository } from "typeorm";
 import { randomInt } from "crypto";
 import { OtpEntity } from "../user/entity/otp.entity";
-import { AuthMessages, NotFoundMessage } from "src/common/enum/messages.enum";
+import {
+  AuthMessages,
+  NotFoundMessage,
+  PublicMessage,
+} from "src/common/enum/messages.enum";
 import { TTokensPayload } from "./types/payload";
 import { JwtService } from "@nestjs/jwt";
-import { ChangePasswordDto, LoginDto, SignupDto } from "./dto/basic.dto";
+import {
+  ChangePasswordDto,
+  LoginDto,
+  ResetPasswordDto,
+  SignupDto,
+} from "./dto/basic.dto";
 import { compareSync, genSaltSync, hashSync } from "bcrypt";
 import { REQUEST } from "@nestjs/core";
 import { Request } from "express";
+import { RoleEntity } from "../RBAC/entities/role.entity";
 
 @Injectable({ scope: Scope.REQUEST })
 export class AuthService {
@@ -28,6 +38,8 @@ export class AuthService {
     private userRepository: Repository<UserEntity>,
     @InjectRepository(OtpEntity) private otpRepository: Repository<OtpEntity>,
     private jwtService: JwtService,
+    @InjectRepository(RoleEntity)
+    private roleRepository: Repository<RoleEntity>,
     @Inject(REQUEST) private request: Request
   ) {}
 
@@ -35,9 +47,13 @@ export class AuthService {
     const { mobile } = otpDto;
     let user = await this.userRepository.findOneBy({ mobile });
     if (!user) {
+      const userRole = await this.roleRepository.findOneBy({ title: "USER" });
+      if (!userRole) throw new NotFoundException(NotFoundMessage.Role);
       user = this.userRepository.create({
         mobile,
+        role: userRole,
       });
+
       await this.userRepository.save(user);
     }
     await this.createOtpForUser(user);
@@ -102,10 +118,13 @@ export class AuthService {
       throw new ConflictException(AuthMessages.AlreadyExistMobile);
     const existUser = await this.userRepository.findOneBy({ email });
     if (existUser) throw new ConflictException(AuthMessages.AlreadyExistEmail);
+    const userRole = await this.roleRepository.findOneBy({ slug: "user" });
+    if (!userRole) throw new NotFoundException(NotFoundMessage.Role);
     const user = this.userRepository.create({
       email,
       password: hashedPassword,
       mobile,
+      role: userRole,
     });
     await this.userRepository.save(user);
     return {
@@ -132,8 +151,6 @@ export class AuthService {
       message: AuthMessages.LoginSuccessfully,
     };
   }
-
-
 
   async logout() {
     const { id: userId } = this.request.user;
@@ -177,6 +194,20 @@ export class AuthService {
     } catch (error) {
       throw new UnauthorizedException(AuthMessages.PleaseLogin);
     }
+  }
+
+  async validateResetToken(token: string) {
+    const payload = this.jwtService.verify(token, {
+      secret: process.env.RESET_PASSWORD_SECRET,
+    });
+    if (payload?.id) {
+      const user = await this.userRepository.findOneBy({
+        id: payload.id,
+      });
+      if (!user) throw new UnauthorizedException(NotFoundMessage.User);
+      return user;
+    }
+    throw new UnauthorizedException(NotFoundMessage.User);
   }
 
   async createOtpForUser(user: UserEntity) {
@@ -225,4 +256,58 @@ export class AuthService {
     });
   }
 
+  async requestPasswordReset(sendOtpDto: SendOtpDto) {
+    const { mobile } = sendOtpDto;
+    const user = await this.userRepository.findOneBy({ mobile });
+    if (!user) {
+      throw new NotFoundException(NotFoundMessage.User);
+    }
+    await this.createOtpForUser(user);
+
+    return {
+      message: AuthMessages.OTPSent,
+    };
+  }
+
+  async verifyResetOtp(otpDto: CheckOtpDto) {
+    const { mobile, code } = otpDto;
+    const now = new Date();
+
+    let otp = await this.otpRepository.findOne({
+      where: { code },
+      relations: { user: true },
+    });
+
+    if (!otp || otp.user.mobile !== mobile) {
+      throw new UnauthorizedException(AuthMessages.IncorrectOtp);
+    }
+
+    if (otp.expires_in < now) {
+      throw new UnauthorizedException(AuthMessages.CodeExpired);
+    }
+    const resetToken = this.jwtService.sign(
+      { id: otp.user.id, mobile: otp.user.mobile },
+      {
+        secret: process.env.RESET_PASSWORD_SECRET,
+        expiresIn: "10m",
+      }
+    );
+    await this.otpRepository.delete({ id: otp.id });
+    return {
+      resetToken,
+      message: AuthMessages.VerifiedOtp,
+    };
+  }
+
+  async resetPasswordWithToken(resetDto: ResetPasswordDto) {
+    const user = this.request.user;
+    const { newPassword } = resetDto;
+
+    const salt = genSaltSync(10);
+    user.password = hashSync(newPassword, salt);
+    user.reset_password_count += 1;
+
+    await this.userRepository.save(user);
+    return { message: PublicMessage.ResetPasswordSuccessfully };
+  }
 }
